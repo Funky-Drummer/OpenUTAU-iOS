@@ -1,7 +1,7 @@
 name: Reusable iOS ARM64 Mono AOT Build
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
       version:
         description: User-visible product version
@@ -11,19 +11,6 @@ on:
         description: Build number supplied by the caller workflow
         required: true
         type: number
-      source_sha:
-        description: Exact commit being built
-        required: true
-        type: string
-      action_run_id:
-        description: Caller workflow run ID
-        required: true
-        type: string
-      version_lyrics:
-        description: 版本歌词
-        required: false
-        default: ''
-        type: string
 
 permissions:
   contents: read
@@ -32,7 +19,7 @@ jobs:
   ios:
     name: iOS ARM64 Mono AOT unsigned IPA
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 30
     env:
       AVALONIA_TELEMETRY_OPTOUT: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
